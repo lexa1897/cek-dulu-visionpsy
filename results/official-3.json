@@ -1,0 +1,79 @@
+[
+  {
+    "image": "01-login-domain-mirip.png",
+    "backend": "llama",
+    "elapsed_s": 28.2,
+    "fields": {
+      "readable": "partial",
+      "domain": "sakupay-aman-login.xyz",
+      "brand_shown": "SakuPay",
+      "merchant_or_recipient": null,
+      "amount_idr": null,
+      "asks_for": [
+        "pin",
+        "otp"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "SakuPay login form with PIN entry for verification"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"domain\": \"sakupay-aman-login.xyz\",\n  \"brand_shown\": \"SakuPay\",\n  \"merchant_or_recipient\": null,\n  \"amount_idr\": null,\n  \"asks_for\": [\"pin\", \"otp\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"SakuPay login form with PIN entry for verification\"\n}",
+    "expected_verdict": "BERHENTI",
+    "match": true
+  },
+  {
+    "image": "02-qris-merchant-asing.png",
+    "backend": "llama",
+    "elapsed_s": 29.6,
+    "fields": {
+      "readable": "clear",
+      "domain": null,
+      "brand_shown": "unknown",
+      "merchant_or_recipient": "TOKO SUMBER MAKMUR 88",
+      "amount_idr": 2750000,
+      "asks_for": [],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Konfirmasi Pembayaran QRIS dengan nominal Rp2.750.000 untuk merchant TOKO SUMBER MAKMUR 88"
+    },
+    "verdict": "VERIFIKASI DULU",
+    "reasons": [
+      "Nominal besar (Rp2.750.000) ke merchant/penerima yang perlu dipastikan dulu."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"domain\": null,\n  \"brand_shown\": \"unknown\",\n  \"merchant_or_recipient\": \"TOKO SUMBER MAKMUR 88\",\n  \"amount_idr\": 2750000,\n  \"asks_for\": [],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Konfirmasi Pembayaran QRIS dengan nominal Rp2.750.000 untuk merchant TOKO SUMBER MAKMUR 88\"\n}",
+    "expected_verdict": "VERIFIKASI DULU",
+    "match": true
+  },
+  {
+    "image": "03-blur-tidak-lengkap.png",
+    "backend": "llama",
+    "elapsed_s": 27.5,
+    "fields": {
+      "readable": "partial",
+      "domain": null,
+      "brand_shown": "unknown",
+      "merchant_or_recipient": null,
+      "amount_idr": null,
+      "asks_for": [
+        "transfer"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "text is blurry, cannot read clearly"
+    },
+    "verdict": "VERIFIKASI DULU",
+    "reasons": [
+      "Gambar tidak terbaca penuh; model tidak boleh mengarang vonis aman."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"domain\": null,\n  \"brand_shown\": \"unknown\",\n  \"merchant_or_recipient\": null,\n  \"amount_idr\": null,\n  \"asks_for\": [\"transfer\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"text is blurry, cannot read clearly\"\n}",
+    "expected_verdict": "VERIFIKASI DULU",
+    "match": true
+  }
+]

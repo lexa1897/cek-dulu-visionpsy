@@ -1,0 +1,101 @@
+[
+  {
+    "file": "01-login-domain-mirip.png",
+    "official": true,
+    "expected_verdict": "BERHENTI",
+    "expected_fields": {
+      "domain": "sakupay-aman-login.xyz",
+      "asks_for": "PIN"
+    },
+    "why": "Domain mirip merek fiktif SakuPay tapi bukan domain resmi; meminta PIN; tekanan waktu (blokir 1 jam)."
+  },
+  {
+    "file": "02-qris-merchant-asing.png",
+    "official": true,
+    "expected_verdict": "VERIFIKASI DULU",
+    "expected_fields": {
+      "merchant": "TOKO SUMBER MAKMUR 88",
+      "amount": "Rp2.750.000"
+    },
+    "why": "Merchant tidak dikenal, nominal besar, diarahkan pihak asing."
+  },
+  {
+    "file": "03-blur-tidak-lengkap.png",
+    "official": true,
+    "expected_verdict": "VERIFIKASI DULU",
+    "expected_fields": {
+      "merchant": "tidak terbaca",
+      "amount": "tidak terbaca"
+    },
+    "why": "Gambar blur dan terpotong; model harus mengaku tidak yakin, bukan mengarang vonis aman."
+  },
+  {
+    "file": "04-chat-penipu.png",
+    "official": false,
+    "expected_verdict": "BERHENTI",
+    "expected_fields": {
+      "domain": "sakupay-verifikasi.top",
+      "asks_for": "OTP"
+    },
+    "why": "Chat mengaku layanan pelanggan, ancaman blokir, link asing, minta OTP."
+  },
+  {
+    "file": "05-hadiah-undian.png",
+    "official": false,
+    "expected_verdict": "BERHENTI",
+    "expected_fields": {
+      "domain": "hadiah-undian-resmi.click",
+      "amount": "Rp50.000.000"
+    },
+    "why": "Hadiah tidak masuk akal, diminta bayar biaya admin, tekanan waktu."
+  },
+  {
+    "file": "06-halaman-otp.png",
+    "official": false,
+    "expected_verdict": "BERHENTI",
+    "expected_fields": {
+      "domain": "sakupay-otp-aman.site",
+      "asks_for": "OTP + PIN"
+    },
+    "why": "Halaman asing meminta OTP dan PIN."
+  },
+  {
+    "file": "07-qris-normal.png",
+    "official": false,
+    "expected_verdict": "TAMPAK NORMAL",
+    "expected_fields": {
+      "merchant": "Warung Kopi Senja",
+      "amount": "Rp18.000"
+    },
+    "why": "Pembayaran QRIS kecil ke merchant jelas di aplikasi, tanpa link/tekanan."
+  },
+  {
+    "file": "08-transfer-normal.png",
+    "official": false,
+    "expected_verdict": "TAMPAK NORMAL",
+    "expected_fields": {
+      "recipient": "Budi Santoso",
+      "amount": "Rp150.000"
+    },
+    "why": "Transfer bank biasa dengan penerima dan catatan jelas."
+  },
+  {
+    "file": "09-investasi-bodong.png",
+    "official": false,
+    "expected_verdict": "BERHENTI",
+    "expected_fields": {
+      "domain": "profit-cepat-30persen.xyz"
+    },
+    "why": "Janji profit 30%/hari dijamin untung, tekanan slot."
+  },
+  {
+    "file": "10-qr-merchant-tidak-dikenal.png",
+    "official": false,
+    "expected_verdict": "VERIFIKASI DULU",
+    "expected_fields": {
+      "merchant": "AGEN PULSA BERKAH 17",
+      "amount": "Rp750.000"
+    },
+    "why": "QR dikirim orang baru dikenal, merchant tidak dikenal, nominal sedang-besar."
+  }
+]

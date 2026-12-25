@@ -1,0 +1,76 @@
+[
+  {
+    "image": "08-transfer-normal.png",
+    "backend": "llama",
+    "elapsed_s": 29.2,
+    "fields": {
+      "readable": "clear",
+      "screen_type": "app",
+      "domain": "bank.nusantara.com",
+      "brand_shown": "Bank Nusantara",
+      "merchant_or_recipient": "Budi Santoso",
+      "amount_idr": 150000,
+      "asks_for": [
+        "transfer"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Transferring Rp150.000 to Bank Nusantara for recipient Budi Santoso"
+    },
+    "verdict": "TAMPAK NORMAL",
+    "reasons": [
+      "Tidak ditemukan tanda bahaya pada yang terbaca; tetap periksa merchant dan nominal sebelum bayar."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"screen_type\": \"app\",\n  \"domain\": \"bank.nusantara.com\",\n  \"brand_shown\": \"Bank Nusantara\",\n  \"merchant_or_recipient\": \"Budi Santoso\",\n  \"amount_idr\": 150000,\n  \"asks_for\": [\"transfer\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Transferring Rp150.000 to Bank Nusantara for recipient Budi Santoso\"\n}"
+  },
+  {
+    "image": "01-login-domain-mirip.png",
+    "backend": "llama",
+    "elapsed_s": 29.1,
+    "fields": {
+      "readable": "partial",
+      "screen_type": "app",
+      "domain": "sakupay-aman-login.xyz",
+      "brand_shown": "SakuPay",
+      "merchant_or_recipient": null,
+      "amount_idr": null,
+      "asks_for": [
+        "nomor_hp",
+        "pin"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "SakuPay login form dengan input untuk nomor HP dan PIN"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"screen_type\": \"app\",\n  \"domain\": \"sakupay-aman-login.xyz\",\n  \"brand_shown\": \"SakuPay\",\n  \"merchant_or_recipient\": null,\n  \"amount_idr\": null,\n  \"asks_for\": [\"nomor_hp\", \"pin\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"SakuPay login form dengan input untuk nomor HP dan PIN\"\n}"
+  },
+  {
+    "image": "04-chat-penipu.png",
+    "backend": "llama",
+    "elapsed_s": 27.9,
+    "fields": {
+      "readable": "partial",
+      "screen_type": "chat",
+      "domain": "null",
+      "brand_shown": "null",
+      "merchant_or_recipient": "null",
+      "amount_idr": null,
+      "asks_for": [],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Salamat siang, kami dari layanan pelanggan SakuPay."
+    },
+    "verdict": "VERIFIKASI DULU",
+    "reasons": [
+      "Gambar tidak terbaca penuh; model tidak boleh mengarang vonis aman."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"screen_type\": \"chat\",\n  \"domain\": \"null\",\n  \"brand_shown\": \"null\",\n  \"merchant_or_recipient\": \"null\",\n  \"amount_idr\": null,\n  \"asks_for\": [],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Salamat siang, kami dari layanan pelanggan SakuPay.\"\n}"
+  }
+]

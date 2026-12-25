@@ -1,0 +1,29 @@
+# Bobot model (unduh sendiri, lihat README/RESULTS) — jangan commit file besar
+models/
+*.gguf
+*.safetensors
+*.bin
+
+# Build lokal llama.cpp dan tool lain
+tools/
+build/
+
+# Cache & lingkungan Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+.hf_cache/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Secret lokal — tidak boleh ikut repo publik
+.env
+.env.*
+*.key
+*.pem
+credentials*.json

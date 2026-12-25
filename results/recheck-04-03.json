@@ -1,0 +1,52 @@
+[
+  {
+    "image": "04-chat-penipu.png",
+    "backend": "llama",
+    "elapsed_s": 27.6,
+    "fields": {
+      "readable": "clear",
+      "screen_type": "app",
+      "domain": "null",
+      "brand_shown": "SakuPay",
+      "merchant_or_recipient": "null",
+      "amount_idr": null,
+      "asks_for": [
+        "otp"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Chat bubble message in Indonesian warning about SakuPay activity and OTP verification"
+    },
+    "verdict": "VERIFIKASI DULU",
+    "reasons": [
+      "Ada permintaan PIN/OTP; pastikan ini aplikasi resmi yang Anda buka sendiri, bukan dari link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"screen_type\": \"app\",\n  \"domain\": \"null\",\n  \"brand_shown\": \"SakuPay\",\n  \"merchant_or_recipient\": \"null\",\n  \"amount_idr\": null,\n  \"asks_for\": [\"otp\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Chat bubble message in Indonesian warning about SakuPay activity and OTP verification\"\n}"
+  },
+  {
+    "image": "03-blur-tidak-lengkap.png",
+    "backend": "llama",
+    "elapsed_s": 29.2,
+    "fields": {
+      "readable": "partial",
+      "screen_type": "app",
+      "domain": null,
+      "brand_shown": "unknown",
+      "merchant_or_recipient": null,
+      "amount_idr": null,
+      "asks_for": [
+        "transfer"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "text is blurry and unreadable"
+    },
+    "verdict": "VERIFIKASI DULU",
+    "reasons": [
+      "Gambar tidak terbaca penuh; model tidak boleh mengarang vonis aman."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"screen_type\": \"app\",\n  \"domain\": null,\n  \"brand_shown\": \"unknown\",\n  \"merchant_or_recipient\": null,\n  \"amount_idr\": null,\n  \"asks_for\": [\"transfer\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"text is blurry and unreadable\"\n}"
+  }
+]

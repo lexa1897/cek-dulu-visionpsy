@@ -1,0 +1,25 @@
+[
+  {
+    "image": "04-chat-penipu.png",
+    "backend": "llama",
+    "elapsed_s": 27.5,
+    "fields": {
+      "readable": "partial",
+      "screen_type": "chat",
+      "domain": "null",
+      "brand_shown": "null",
+      "merchant_or_recipient": "null",
+      "amount_idr": null,
+      "asks_for": [],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Salamat siang, kami dari layanan pelanggan SakuPay."
+    },
+    "verdict": "VERIFIKASI DULU",
+    "reasons": [
+      "Gambar tidak terbaca penuh; model tidak boleh mengarang vonis aman."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"screen_type\": \"chat\",\n  \"domain\": \"null\",\n  \"brand_shown\": \"null\",\n  \"merchant_or_recipient\": \"null\",\n  \"amount_idr\": null,\n  \"asks_for\": [],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Salamat siang, kami dari layanan pelanggan SakuPay.\"\n}"
+  }
+]

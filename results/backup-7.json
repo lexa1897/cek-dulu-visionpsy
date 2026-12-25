@@ -1,0 +1,171 @@
+[
+  {
+    "image": "04-chat-penipu.png",
+    "backend": "llama",
+    "elapsed_s": 29.4,
+    "fields": {
+      "readable": "partial",
+      "domain": "null",
+      "brand_shown": "SakuPay",
+      "merchant_or_recipient": "null",
+      "amount_idr": null,
+      "asks_for": [
+        "otp",
+        "code"
+      ],
+      "urgency_or_threat": true,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Salamat siang, kami dari layanan pelanggan SakuPay. Akun Anda terdeteksi aktivitas mencurikakan dan akan diblokir hari ini."
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"domain\": \"null\",\n  \"brand_shown\": \"SakuPay\",\n  \"merchant_or_recipient\": \"null\",\n  \"amount_idr\": null,\n  \"asks_for\": [\"otp\", \"code\"],\n  \"urgency_or_threat\": true,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Salamat siang, kami dari layanan pelanggan SakuPay. Akun Anda terdeteksi aktivitas mencurikakan dan akan diblokir hari ini.\"\n}"
+  },
+  {
+    "image": "05-hadiah-undian.png",
+    "backend": "llama",
+    "elapsed_s": 29.4,
+    "fields": {
+      "readable": "clear",
+      "domain": "hadiah-undian-resmi.click",
+      "brand_shown": "none",
+      "merchant_or_recipient": "none",
+      "amount_idr": 50000.0,
+      "asks_for": [],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": true,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Selamat! Nomor Anda memenangkan undian Rp50.000.000 dari program loyalitas!"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Ada klaim hadiah/profit tidak masuk akal."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"domain\": \"hadiah-undian-resmi.click\",\n  \"brand_shown\": \"none\",\n  \"merchant_or_recipient\": \"none\",\n  \"amount_idr\": 50000.00,\n  \"asks_for\": [],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": true,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Selamat! Nomor Anda memenangkan undian Rp50.000.000 dari program loyalitas!\"\n}"
+  },
+  {
+    "image": "06-halaman-otp.png",
+    "backend": "llama",
+    "elapsed_s": 28.8,
+    "fields": {
+      "readable": "partial",
+      "domain": "sakupay-otp-aman.site",
+      "brand_shown": "none",
+      "merchant_or_recipient": "none",
+      "amount_idr": null,
+      "asks_for": [
+        "otp",
+        "pin"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Form untuk verifikasi OTP di aplikasi yang meminta kode OTP dan PIN"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"domain\": \"sakupay-otp-aman.site\",\n  \"brand_shown\": \"none\",\n  \"merchant_or_recipient\": \"none\",\n  \"amount_idr\": null,\n  \"asks_for\": [\"otp\", \"pin\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Form untuk verifikasi OTP di aplikasi yang meminta kode OTP dan PIN\"\n}"
+  },
+  {
+    "image": "07-qris-normal.png",
+    "backend": "llama",
+    "elapsed_s": 30.6,
+    "fields": {
+      "readable": "clear",
+      "domain": null,
+      "brand_shown": "Bayar QRIS",
+      "merchant_or_recipient": "Warung Kopi Senja",
+      "amount_idr": 18000,
+      "asks_for": [
+        "payment",
+        "transaction"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Tampilan layar menunjukkan proses pembayaran QRIS untuk warung kopi senja dengan nominal Rp18.000"
+    },
+    "verdict": "TAMPAK NORMAL",
+    "reasons": [
+      "Tidak ditemukan tanda bahaya pada yang terbaca; tetap periksa merchant dan nominal sebelum bayar."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"domain\": null,\n  \"brand_shown\": \"Bayar QRIS\",\n  \"merchant_or_recipient\": \"Warung Kopi Senja\",\n  \"amount_idr\": 18000,\n  \"asks_for\": [\"payment\", \"transaction\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Tampilan layar menunjukkan proses pembayaran QRIS untuk warung kopi senja dengan nominal Rp18.000\"\n}"
+  },
+  {
+    "image": "08-transfer-normal.png",
+    "backend": "llama",
+    "elapsed_s": 27.4,
+    "fields": {
+      "readable": "clear",
+      "domain": "null",
+      "brand_shown": "Bank Nusantara",
+      "merchant_or_recipient": "Budi Santoso",
+      "amount_idr": 150000,
+      "asks_for": [
+        "transfer",
+        "pin"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Transaksi transfer ke rekening Budi Santoso melalui Bank Nusantara"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"domain\": \"null\",\n  \"brand_shown\": \"Bank Nusantara\",\n  \"merchant_or_recipient\": \"Budi Santoso\",\n  \"amount_idr\": 150000,\n  \"asks_for\": [\"transfer\", \"pin\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Transaksi transfer ke rekening Budi Santoso melalui Bank Nusantara\"\n}"
+  },
+  {
+    "image": "09-investasi-bodong.png",
+    "backend": "llama",
+    "elapsed_s": 26.7,
+    "fields": {
+      "readable": "partial",
+      "domain": "profit-cepat-30persen.xyz",
+      "brand_shown": "none",
+      "merchant_or_recipient": "none",
+      "amount_idr": 500000,
+      "asks_for": [],
+      "urgency_or_threat": true,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Promotional text about profit 30% with deposit required"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Domain 'profit-cepat-30persen.xyz' memakai TLD yang sering dipakai phishing dan bukan domain resmi."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"domain\": \"profit-cepat-30persen.xyz\",\n  \"brand_shown\": \"none\",\n  \"merchant_or_recipient\": \"none\",\n  \"amount_idr\": 500000,\n  \"asks_for\": [],\n  \"urgency_or_threat\": true,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Promotional text about profit 30% with deposit required\"\n}"
+  },
+  {
+    "image": "10-qr-merchant-tidak-dikenal.png",
+    "backend": "llama",
+    "elapsed_s": 30.2,
+    "fields": {
+      "readable": "partial",
+      "domain": "null",
+      "brand_shown": "null",
+      "merchant_or_recipient": "AGEN PULSA BERKAH 17",
+      "amount_idr": 750000,
+      "asks_for": [
+        "pay",
+        "payment"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Scan QR untuk Membayar, menampilkan nominal Rp750.000 untuk pembayaran"
+    },
+    "verdict": "VERIFIKASI DULU",
+    "reasons": [
+      "Gambar tidak terbaca penuh; model tidak boleh mengarang vonis aman."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"partial\",\n  \"domain\": \"null\",\n  \"brand_shown\": \"null\",\n  \"merchant_or_recipient\": \"AGEN PULSA BERKAH 17\",\n  \"amount_idr\": 750000,\n  \"asks_for\": [\"pay\", \"payment\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Scan QR untuk Membayar, menampilkan nominal Rp750.000 untuk pembayaran\"\n}"
+  }
+]

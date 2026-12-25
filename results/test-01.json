@@ -1,0 +1,31 @@
+[
+  {
+    "image": "01-login-domain-mirip.png",
+    "backend": "llama",
+    "elapsed_s": 35.6,
+    "fields": {
+      "readable": "unreadable",
+      "domain": "sakupay-aman-login.xyz",
+      "brand_shown": "SakuPay",
+      "merchant_or_recipient": null,
+      "amount_idr": null,
+      "asks_for": [
+        "pin",
+        "otp",
+        "password",
+        "transfer",
+        "top_up",
+        "admin_fee"
+      ],
+      "urgency_or_threat": true,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Sakupay login form with PIN and HP number for verification"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"unreadable\",\n  \"domain\": \"sakupay-aman-login.xyz\",\n  \"brand_shown\": \"SakuPay\",\n  \"merchant_or_recipient\": null,\n  \"amount_idr\": null,\n  \"asks_for\": [\"pin\", \"otp\", \"password\", \"transfer\", \"top_up\", \"admin_fee\"],\n  \"urgency_or_threat\": true,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Sakupay login form with PIN and HP number for verification\"\n}"
+  }
+]
