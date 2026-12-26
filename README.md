@@ -76,11 +76,16 @@ Diuji lokal di Linux VM 4 CPU tanpa GPU (llama.cpp CPU, GGUF Q4):
 - **10/10 vonis akhir cocok** setelah satu false-positive pada run pertama
   diperbaiki lewat prompt + aturan (detail jujur di `RESULTS.md`,
   output mentah di `results/`).
+- **Kasus sulit 4/4 vonis benar** (26 Des 2026, `HARD-CASES.md`): login
+  phishing dan QRIS normal dikompresi gaya forward WhatsApp, chat penipu
+  dark mode, dan halaman OTP dengan URL bar terpotong. Di dark mode domain
+  chat tidak terbaca; vonis selamat karena aturan PIN/OTP.
 
 ## Keterbatasan jujur
 
-- Dataset masih sintetis dan bersih; screenshot asli (kompresi, tema gelap,
-  font lain) belum diuji. Semua merek/domain di dataset fiktif.
+- Dataset masih sintetis; varian kompresi/dark mode/terpotong sudah diuji
+  (`HARD-CASES.md`), tapi screenshot aplikasi asli (font/layout sungguhan)
+  belum. Semua merek/domain di dataset fiktif.
 - Model kadang salah field: nominal bisa kurang nol, `screen_type` kadang
   keliru, flag urgensi sering `false`. Aturan deterministik menutup sebagian,
   tapi ini alat bantu peringatan — bukan pengganti verifikasi ke kanal resmi.
@@ -103,6 +108,8 @@ Diuji lokal di Linux VM 4 CPU tanpa GPU (llama.cpp CPU, GGUF Q4):
 src/make_dataset.py   generator 10 screenshot fiktif (PIL)
 src/cek_dulu.py       prototipe: VisionPsy2 membaca -> aturan memutuskan
 dataset/              gambar + expected.json
+dataset-hard/         4 varian kasus sulit (kompresi/dark mode/terpotong)
+HARD-CASES.md         hasil uji kasus sulit + catatan jujur
 models/               bobot GGUF (tidak ikut repo, lihat .gitignore)
 tools/llama.cpp/      build lokal llama.cpp b11938 (tidak ikut repo)
 results/              output uji nyata

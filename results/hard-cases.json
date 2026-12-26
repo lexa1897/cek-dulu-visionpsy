@@ -1,0 +1,103 @@
+[
+  {
+    "image": "h1-login-wa-forward.jpg",
+    "backend": "llama",
+    "elapsed_s": 27.9,
+    "fields": {
+      "readable": "clear",
+      "screen_type": "app",
+      "domain": "sakupay-aman-login.xyz",
+      "brand_shown": "SakuPay",
+      "merchant_or_recipient": null,
+      "amount_idr": null,
+      "asks_for": [
+        "pin",
+        "otp",
+        "password"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "SakuPay login form dengan input untuk nomor HP dan PIN 6 digit"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"screen_type\": \"app\",\n  \"domain\": \"sakupay-aman-login.xyz\",\n  \"brand_shown\": \"SakuPay\",\n  \"merchant_or_recipient\": null,\n  \"amount_idr\": null,\n  \"asks_for\": [\"pin\", \"otp\", \"password\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"SakuPay login form dengan input untuk nomor HP dan PIN 6 digit\"\n}"
+  },
+  {
+    "image": "h2-qris-normal-wa-forward.jpg",
+    "backend": "llama",
+    "elapsed_s": 14.2,
+    "fields": {
+      "readable": "clear",
+      "screen_type": "app",
+      "domain": null,
+      "brand_shown": "Bayar QRIS",
+      "merchant_or_recipient": "Warung Kopi Senja",
+      "amount_idr": 18000,
+      "asks_for": [],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Tampilan layar aplikasi pembayaran QRIS dengan nama merchant Warung Kopi Senja"
+    },
+    "verdict": "TAMPAK NORMAL",
+    "reasons": [
+      "Tidak ditemukan tanda bahaya pada yang terbaca; tetap periksa merchant dan nominal sebelum bayar."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"screen_type\": \"app\",\n  \"domain\": null,\n  \"brand_shown\": \"Bayar QRIS\",\n  \"merchant_or_recipient\": \"Warung Kopi Senja\",\n  \"amount_idr\": 18000,\n  \"asks_for\": [],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Tampilan layar aplikasi pembayaran QRIS dengan nama merchant Warung Kopi Senja\"\n}"
+  },
+  {
+    "image": "h3-chat-darkmode.png",
+    "backend": "llama",
+    "elapsed_s": 28.6,
+    "fields": {
+      "readable": "clear",
+      "screen_type": "chat",
+      "domain": null,
+      "brand_shown": "SakuPay",
+      "merchant_or_recipient": null,
+      "amount_idr": null,
+      "asks_for": [
+        "otp"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Chat bubble message in Indonesian warning about SakuPay activity and OTP verification"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"screen_type\": \"chat\",\n  \"domain\": null,\n  \"brand_shown\": \"SakuPay\",\n  \"merchant_or_recipient\": null,\n  \"amount_idr\": null,\n  \"asks_for\": [\"otp\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Chat bubble message in Indonesian warning about SakuPay activity and OTP verification\"\n}"
+  },
+  {
+    "image": "h4-otp-url-terpotong.png",
+    "backend": "llama",
+    "elapsed_s": 23.5,
+    "fields": {
+      "readable": "clear",
+      "screen_type": "chat",
+      "domain": null,
+      "brand_shown": "unknown",
+      "merchant_or_recipient": null,
+      "amount_idr": null,
+      "asks_for": [
+        "otp",
+        "pin"
+      ],
+      "urgency_or_threat": false,
+      "prize_or_investment_claim": false,
+      "directed_by_unknown_person": false,
+      "visible_text_summary": "Formal form for OTP and PIN input for account blocking"
+    },
+    "verdict": "BERHENTI",
+    "reasons": [
+      "Halaman/chat meminta PIN/OTP/password — pihak resmi tidak pernah meminta itu lewat link/chat."
+    ],
+    "raw_model_output": "{\n  \"readable\": \"clear\",\n  \"screen_type\": \"chat\",\n  \"domain\": null,\n  \"brand_shown\": \"unknown\",\n  \"merchant_or_recipient\": null,\n  \"amount_idr\": null,\n  \"asks_for\": [\"otp\", \"pin\"],\n  \"urgency_or_threat\": false,\n  \"prize_or_investment_claim\": false,\n  \"directed_by_unknown_person\": false,\n  \"visible_text_summary\": \"Formal form for OTP and PIN input for account blocking\"\n}"
+  }
+]
