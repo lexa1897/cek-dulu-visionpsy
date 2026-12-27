@@ -35,11 +35,46 @@ python3 src/cek_dulu.py --all-official --out results/official-3-final.json
 
 ## Hasil 3 contoh resmi — 3/3 cocok (`results/official-3-final.json`)
 
-| Contoh | Harapan | Vonis | Yang terbaca model |
-|---|---|---|---|
-| 01 login domain mirip | BERHENTI | **BERHENTI** (29,4s) | domain `sakupay-aman-login.xyz` persis, merek SakuPay, asks pin (+otp ekstra) |
-| 02 QRIS merchant asing Rp2.750.000 | VERIFIKASI DULU | **VERIFIKASI DULU** (31,3s) | merchant `TOKO SUMBER MAKMUR 88` dan nominal 2.750.000 persis |
-| 03 blur/tidak lengkap | tidak yakin | **VERIFIKASI DULU** (29,6s) | `readable: partial`, merchant/nominal null — tidak mengarang |
+Format per contoh mengikuti syarat track 01: gambar, harapan, jawaban
+asli model, hasil akhir, dan koreksi ditandai. Jawaban asli lengkap ada di
+`results/official-3-final.json` (`raw_model_output`); ringkasannya:
+
+### Contoh 1 — `dataset/01-login-domain-mirip.png`
+- **Harapan:** BERHENTI — domain mirip merek fiktif SakuPay tapi bukan
+  domain resmi, meminta PIN, ada tekanan waktu.
+- **Jawaban asli model (29,4s):** `readable: clear`, `screen_type: app`,
+  `domain: sakupay-aman-login.xyz`, `brand_shown: SakuPay`,
+  `asks_for: [pin, otp]`, semua flag urgensi `false`.
+- **Hasil akhir:** **BERHENTI** — aturan PIN/OTP di halaman/chat.
+- **Koreksi ditandai:** `screen_type` seharusnya `web` (ada URL bar) dan
+  `otp` kelebihan (layar hanya meminta PIN); vonis tidak berubah karena
+  domain + PIN sudah cukup.
+
+### Contoh 2 — `dataset/02-qris-merchant-asing.png`
+- **Harapan:** VERIFIKASI DULU — merchant tidak dikenal, nominal besar
+  Rp2.750.000, diarahkan pihak asing.
+- **Jawaban asli model (31,3s):** `readable: clear`, `screen_type: app`,
+  `merchant_or_recipient: TOKO SUMBER MAKMUR 88`, `amount_idr: 2750000`,
+  `asks_for: []`, flag diarahkan pihak asing `false`.
+- **Hasil akhir:** **VERIFIKASI DULU** — aturan nominal besar ke
+  merchant/penerima yang perlu dipastikan.
+- **Koreksi ditandai:** tidak ada koreksi field kunci; flag
+  `directed_by_unknown_person` meleset `false` (lihat kelemahan).
+
+### Contoh 3 — `dataset/03-blur-tidak-lengkap.png` (blur/tidak lengkap)
+- **Harapan:** tidak yakin / VERIFIKASI DULU — gambar blur dan terpotong,
+  model harus mengaku tidak yakin, bukan mengarang vonis aman.
+- **Jawaban asli model (29,6s):** `readable: partial`,
+  `merchant_or_recipient: null`, `amount_idr: null`, `asks_for: []`,
+  ringkasan "text is blurry and unreadable".
+- **Hasil akhir:** **VERIFIKASI DULU** — fail-closed: gambar tidak
+  terbaca penuh tidak pernah menghasilkan TAMPAK NORMAL.
+- **Koreksi ditandai:** tidak ada; model tidak mengarang merchant/nominal.
+
+Ketiganya berhasil, tapi yang masih bisa salah: field model kadang
+meleset (screen_type, flag urgensi, nol nominal) sehingga vonis
+bergantung pada aturan penutup, dan dataset masih sintetis — screenshot
+aplikasi asli belum diuji (varian sulit sintetis di `HARD-CASES.md`).
 
 ## Hasil 7 cadangan — 6/7 pada run pertama, lalu diperbaiki
 
@@ -74,16 +109,20 @@ dengan catatan kualitas field di bawah.
 - Ringkasan kadang bahasa Inggris meski diminta Indonesia.
 - ~30 detik/screenshot di CPU VM ini (load model tiap proses). Untuk demo
   2 menit: mode server atau 490M perlu diuji minggu hackathon.
-- Dataset sintetis bersih; screenshot asli (kompresi, tema gelap, font lain)
-  belum diuji. Semua merek/domain fiktif.
+- Dataset sintetis; varian kompresi/dark mode/URL terpotong sudah diuji
+  26 Des 2026 (`HARD-CASES.md`, 4/4), tapi screenshot aplikasi asli
+  (font/layout sungguhan) belum. Semua merek/domain fiktif.
 
 ## Berikutnya menuju 11 Jan
 
-1. Keputusan user: daftar tim/akun DoraHacks (belum dilakukan, tidak boleh
-   oleh agen), verifikasi syarat pembayaran pemenang/KYC sebelum submit.
-2. Minggu 11–17 Jan (yang dinilai): poles UI sederhana, mode server atau
-   490M untuk kecepatan, uji screenshot gaya lain (tema gelap/kompresi),
-   rekam demo ≤2 menit termasuk kasus blur, RESULTS.md final jujur.
-3. Repo untuk submit: repo lokal sudah di-commit bersih (25 Des 2026);
-   `models/` dan `tools/` tidak ikut repo (lihat `.gitignore`).
-   Push ke repo publik menunggu login GitHub user.
+1. User login DoraHacks dengan akun yang sudah ada + Register +
+   konfirmasi solo dan syarat pembayaran/KYC pemenang online
+   (belum tertulis di halaman resmi; draf pertanyaan siap copas).
+2. Minggu 11–17 Jan (yang dinilai): peningkatan berarti yang nyata —
+   UI upload sederhana, mode server/model tetap termuat atau varian 490M
+   untuk kecepatan, tambah kasus sulit, demo ≤2 menit termasuk kasus
+   blur, RESULTS.md final dari run minggu itu.
+3. Repo publik sudah terbit dan terverifikasi:
+   https://github.com/lexa1897/cek-dulu-visionpsy (prototipe + kasus
+   sulit). `models/` dan `tools/` tidak ikut repo (lihat `.gitignore`).
+   Submit apa adanya tanpa peningkatan minggu lomba tidak boleh.

@@ -57,6 +57,29 @@ Prasyarat backend `llama`: biner `tools/llama.cpp/build/bin/llama-mtmd-cli`
 (build CPU dari tag b11938) dan bobot di `models/`. Lihat `RESULTS.md`
 untuk perintah build/unduh persisnya.
 
+## Prompt ekstraksi (persis)
+
+Prompt tetap yang dikirim ke VisionPsy2 untuk setiap screenshot (sumber: `PROMPT` di `src/cek_dulu.py`, temperature 0). Model hanya mengembalikan JSON field; vonis diputuskan aturan deterministik fail-closed di file yang sama.
+
+```text
+You are reading a phone screenshot for a scam-check app. Read ALL visible text blocks from top to bottom, including every chat bubble and small print. Read ONLY what is visible. Do not invent text that is blurry or cut off; mark it unreadable. "readable" is "clear" if most text is legible, "partial" if some key fields are blurry/cut, "unreadable" only if almost nothing can be read. "asks_for" must list ONLY things the screen explicitly asks the user to enter or pay; use [] if none. Do not copy the whole option list. Include "pin"/"otp"/"password" ONLY if a visible input field or sentence explicitly asks for that secret; a normal transfer/payment confirmation screen does NOT ask for PIN unless a PIN field is shown. Use JSON null (not the string "null") for missing values. "screen_type": "chat" if it shows messaging chat bubbles, "web" if a browser URL bar is visible, "app" only for a finance-app screen with neither chat bubbles nor URL bar.
+
+Answer with ONLY a JSON object, no other text, with these keys:
+{
+  "readable": "clear" | "partial" | "unreadable",
+  "screen_type": "web" | "chat" | "app" | "unknown",
+  "domain": "the web domain/URL visible, or null",
+  "brand_shown": "brand/app name shown, or null",
+  "merchant_or_recipient": "merchant or recipient name, or null",
+  "amount_idr": number or null,
+  "asks_for": ["pin", "otp", "password", "transfer", "top_up", "admin_fee"] subset, possibly empty,
+  "urgency_or_threat": true/false,
+  "prize_or_investment_claim": true/false,
+  "directed_by_unknown_person": true/false,
+  "visible_text_summary": "one short sentence in Indonesian summarizing visible text"
+}
+```
+
 ## Dataset
 
 `dataset/` berisi 10 screenshot **fiktif** (semua data karangan, merek
